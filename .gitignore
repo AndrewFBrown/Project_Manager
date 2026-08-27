@@ -1,0 +1,8 @@
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# Ignore the old nested project copy
+Project_Manager/

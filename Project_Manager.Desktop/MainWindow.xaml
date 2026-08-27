@@ -1,0 +1,2051 @@
+﻿<Window x:Class="Project_Manager.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ScottPlot="clr-namespace:ScottPlot.WPF;assembly=ScottPlot.WPF"
+        mc:Ignorable="d"
+        Title="Project Report Manager"
+        Width="1180"
+        Height="760"
+        MinWidth="980"
+        MinHeight="650"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F7FB">
+
+    <Window.Resources>
+        <Style x:Key="ExportPdfButtonStyle"
+       TargetType="Button">
+
+            <Setter Property="Height"
+            Value="46"/>
+
+            <Setter Property="MinWidth"
+            Value="155"/>
+
+            <Setter Property="Padding"
+            Value="18,0"/>
+
+            <Setter Property="Background"
+            Value="White"/>
+
+            <Setter Property="Foreground"
+            Value="#344054"/>
+
+            <Setter Property="BorderBrush"
+            Value="#CBD5E1"/>
+
+            <Setter Property="BorderThickness"
+            Value="1"/>
+
+            <Setter Property="Cursor"
+            Value="Hand"/>
+
+            <Setter Property="Template">
+
+                <Setter.Value>
+
+                    <ControlTemplate TargetType="Button">
+
+                        <Border x:Name="ButtonBorder"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="8"
+                        Padding="{TemplateBinding Padding}">
+
+                            <ContentPresenter HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver"
+                             Value="True">
+
+                                <Setter TargetName="ButtonBorder"
+                                Property="Background"
+                                Value="#F1F5F9"/>
+
+                                <Setter TargetName="ButtonBorder"
+                                Property="BorderBrush"
+                                Value="#94A3B8"/>
+
+                            </Trigger>
+
+                            <Trigger Property="IsPressed"
+                             Value="True">
+
+                                <Setter TargetName="ButtonBorder"
+                                Property="Background"
+                                Value="#E2E8F0"/>
+
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled"
+                             Value="False">
+
+                                <Setter TargetName="ButtonBorder"
+                                Property="Background"
+                                Value="#F8FAFC"/>
+
+                                <Setter TargetName="ButtonBorder"
+                                Property="BorderBrush"
+                                Value="#E2E8F0"/>
+
+                                <Setter Property="Foreground"
+                                Value="#A0AEC0"/>
+
+                                <Setter Property="Cursor"
+                                Value="Arrow"/>
+
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+
+                </Setter.Value>
+
+            </Setter>
+
+        </Style>
+        <Style x:Key="NavigationButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Margin" Value="12,4"/>
+            <Setter Property="Padding" Value="18,0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Foreground" Value="#D8DFED"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="NavigationBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="7">
+                            <ContentPresenter
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="Center"
+                                Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="NavigationBorder" Property="Background" Value="#27344E"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="NavigationBorder" Property="Background" Value="#344462"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Padding" Value="22,0"/>
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="7">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="#1D4ED8"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="#1E40AF"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Padding" Value="18,0"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#344054"/>
+            <Setter Property="BorderBrush" Value="#D7DEE8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="22"/>
+            <Setter Property="BorderBrush" Value="#E4EAF2"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.08"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#172033">
+            <DockPanel LastChildFill="True">
+                <TextBlock DockPanel.Dock="Bottom"
+                           Text="Version 0.2"
+                           Margin="24,16,24,24"
+                           Foreground="#75829A"
+                           FontSize="11"/>
+
+                <StackPanel>
+                    <StackPanel Margin="24,28,20,26">
+                        <TextBlock Text="PROJECT"
+                                   Foreground="#7EA2FF"
+                                   FontSize="12"
+                                   FontWeight="Bold"/>
+                        <TextBlock Text="Report Manager"
+                                   Margin="0,3,0,0"
+                                   Foreground="White"
+                                   FontSize="21"
+                                   FontWeight="SemiBold"/>
+                    </StackPanel>
+
+                    <TextBlock Text="WORKSPACE"
+                               Margin="24,0,0,7"
+                               Foreground="#75829A"
+                               FontSize="11"
+                               FontWeight="SemiBold"/>
+
+                    <Button x:Name="DashboardButton"
+                        Content="Dashboard"
+                        Click="DashboardButton_Click"
+                        Style="{StaticResource NavigationButtonStyle}"
+                        Background="#273D67"
+                        Foreground="White"/>
+
+                    <Button x:Name="ImportReportsButton"
+                        Content="Import Reports"
+                        Click="ImportReportsButton_Click"
+                        Style="{StaticResource NavigationButtonStyle}"/>
+
+                    <Button x:Name="DailyReportsButton"
+                            Content="Daily Reports"
+                            Click="DailyReportsButton_Click"
+                            Style="{StaticResource NavigationButtonStyle}"/>
+
+                    <Button x:Name="GenerateReportsButton"
+                            Content="Generate Reports"
+                            Click="GenerateReportsButton_Click"
+                            Style="{StaticResource NavigationButtonStyle}"/>
+
+                    <Button x:Name="RatesBudgetButton"
+                            Content="Rates &amp; Budget"
+                            Click="RatesBudgetButton_Click"
+                            Style="{StaticResource NavigationButtonStyle}"/>
+
+                    <Button x:Name="AskProjectDataButton"
+                            Content="Ask Project Data"
+                            Click="AskProjectDataButton_Click"
+                            Style="{StaticResource NavigationButtonStyle}"/>
+
+                    <TextBlock Text="SYSTEM"
+                               Margin="24,24,0,7"
+                               Foreground="#75829A"
+                               FontSize="11"
+                               FontWeight="SemiBold"/>
+
+                    <Button x:Name="SettingsButton"
+                            Content="Settings"
+                            Click="SettingsButton_Click"
+                            Style="{StaticResource NavigationButtonStyle}"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="82"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0"
+                    Background="White"
+                    BorderBrush="#E4EAF2"
+                    BorderThickness="0,0,0,1">
+                <Grid Margin="28,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="PageTitleTextBlock"
+                                   Text="Dashboard"
+                                   Foreground="#182033"
+                                   FontSize="24"
+                                   FontWeight="SemiBold"/>
+                        <TextBlock x:Name="PageSubtitleTextBlock"
+                                   Text="View project status, imported reports, and current reporting information."
+                                   Margin="0,5,0,0"
+                                   Foreground="#758096"
+                                   FontSize="13"/>
+                    </StackPanel>
+
+                    <Border Grid.Column="1"
+                            VerticalAlignment="Center"
+                            Background="#E9F9EF"
+                            BorderBrush="#B9E8C8"
+                            BorderThickness="1"
+                            CornerRadius="14"
+                            Padding="12,5">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="8" Height="8" Margin="0,0,7,0" Fill="#22A35A"/>
+                            <TextBlock Text="Database ready"
+                                       Foreground="#187A43"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="1">
+
+                <Grid x:Name="DashboardPage"
+                      Visibility="Visible"
+                      Margin="28,24,28,28">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="18"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="14"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="14"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="REPORTS" Foreground="#758096" FontSize="11" FontWeight="SemiBold"/>
+                                <TextBlock Text="430" Margin="0,8,0,0" Foreground="#182033" FontSize="30" FontWeight="SemiBold"/>
+                                <TextBlock Text="Imported daily reports" Margin="0,5,0,0" Foreground="#758096" FontSize="12"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="PROJECT" Foreground="#758096" FontSize="11" FontWeight="SemiBold"/>
+                                <TextBlock Text="Shore Protection" Margin="0,8,0,0" Foreground="#182033" FontSize="22" FontWeight="SemiBold"/>
+                                <TextBlock Text="Active" Margin="0,7,0,0" Foreground="#22A35A" FontSize="12"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="4" Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="LATEST REPORT" Foreground="#758096" FontSize="11" FontWeight="SemiBold"/>
+                                <TextBlock Text="2026.06.16" Margin="0,8,0,0" Foreground="#182033" FontSize="26" FontWeight="SemiBold"/>
+                                <TextBlock Text="Current database cutoff" Margin="0,5,0,0" Foreground="#758096" FontSize="12"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <Border Grid.Row="2" Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="Project overview" Foreground="#182033" FontSize="18" FontWeight="SemiBold"/>
+                            <TextBlock Text="This dashboard is ready for progress, manpower, equipment, import-history, and report-generation summaries."
+                                       Margin="0,10,0,0"
+                                       Foreground="#69758A"
+                                       FontSize="13"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Grid x:Name="ImportPage"
+                      Visibility="Collapsed"
+                      Margin="28,24,28,28">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Style="{StaticResource CardStyle}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel>
+                                <TextBlock Text="Daily report workbook" Foreground="#182033" FontSize="17" FontWeight="SemiBold"/>
+                                <TextBlock Text="Choose the latest cumulative Excel workbook. Existing worksheets will be skipped automatically."
+                                           Margin="0,7,30,0"
+                                           Foreground="#69758A"
+                                           FontSize="13"
+                                           TextWrapping="Wrap"/>
+                                <TextBlock x:Name="SelectedFileTextBlock"
+                                           Text="No workbook selected"
+                                           Margin="0,15,0,0"
+                                           Foreground="#8A94A6"
+                                           FontSize="12"
+                                           TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+
+                            <Button x:Name="ImportButton"
+                                    Grid.Column="1"
+                                    Content="Select and Import Excel"
+                                    Click="SelectExcelButton_Click"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    MinWidth="190"
+                                    VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+
+                    <Grid Grid.Row="1" Margin="0,18,0,18">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="14"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="14"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource CardStyle}" Padding="18">
+                            <StackPanel>
+                                <TextBlock Text="IMPORTED" Foreground="#758096" FontSize="11" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="ImportedCountTextBlock" Text="0" Margin="0,7,0,0" Foreground="#182033" FontSize="28" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Style="{StaticResource CardStyle}" Padding="18">
+                            <StackPanel>
+                                <TextBlock Text="SKIPPED" Foreground="#758096" FontSize="11" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="SkippedCountTextBlock" Text="0" Margin="0,7,0,0" Foreground="#182033" FontSize="28" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="4" Style="{StaticResource CardStyle}" Padding="18">
+                            <StackPanel>
+                                <TextBlock Text="FAILED" Foreground="#758096" FontSize="11" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="FailedCountTextBlock" Text="0" Margin="0,7,0,0" Foreground="#C43D3D" FontSize="28" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <Border Grid.Row="2" Style="{StaticResource CardStyle}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Import progress" Foreground="#182033" FontSize="17" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="StatusTextBlock" Grid.Column="1" Text="Waiting" Foreground="#758096" FontSize="12" VerticalAlignment="Center"/>
+                            </Grid>
+
+                            <ProgressBar x:Name="ImportProgressBar"
+                                         Grid.Row="1"
+                                         Height="8"
+                                         Margin="0,16,0,16"
+                                         Minimum="0"
+                                         Maximum="100"
+                                         Value="0"
+                                         Foreground="#2563EB"
+                                         Background="#E7ECF4"
+                                         BorderThickness="0"/>
+
+                            <ListBox x:Name="SheetListBox"
+                                     Grid.Row="2"
+                                     BorderBrush="#E1E6EE"
+                                     BorderThickness="1"
+                                     Background="#FAFBFD"
+                                     FontFamily="Consolas"
+                                     FontSize="12"
+                                     Padding="8"
+                                     HorizontalContentAlignment="Stretch"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!-- Daily Reports -->
+                <Grid x:Name="DailyReportsPage"
+      Visibility="Collapsed"
+      Margin="28,24,28,28">
+
+                    <Border Style="{StaticResource CardStyle}">
+
+                        <Grid>
+
+                            <!-- Row definitions must come first -->
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="18"/>
+                                <RowDefinition Height="2*"/>
+                                <RowDefinition Height="18"/>
+                                <RowDefinition Height="3*"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Header and controls -->
+                            <Grid Grid.Row="0">
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel>
+
+                                    <TextBlock Text="Imported daily reports"
+                               Foreground="#182033"
+                               FontSize="18"
+                               FontWeight="SemiBold"/>
+
+                                    <TextBlock Text="Select a report to inspect its progress, equipment, personnel, and activities."
+                               Margin="0,5,0,0"
+                               Foreground="#758096"
+                               FontSize="12"/>
+
+                                </StackPanel>
+
+                                <Button Grid.Column="1"
+                        Content="Refresh"
+                        Click="RefreshDailyReportsButton_Click"
+                        Style="{StaticResource SecondaryButtonStyle}"/>
+
+                            </Grid>
+
+                            <!-- Report list -->
+                            <DataGrid x:Name="DailyReportsDataGrid"
+                      Grid.Row="2"
+                      SelectionChanged="DailyReportsDataGrid_SelectionChanged"
+                      SelectionMode="Single"
+                      IsReadOnly="True"
+                      AutoGenerateColumns="False">
+
+                                <DataGrid.Columns>
+
+                                    <DataGridTextColumn Header="Report Date"
+                                        Binding="{Binding ReportDate}"
+                                        Width="150"/>
+
+                                    <DataGridTextColumn Header="Report No."
+                                        Binding="{Binding ReportNo}"
+                                        Width="150"/>
+
+                                    <DataGridTextColumn Header="Personnel"
+                                        Binding="{Binding TotalPersonnel}"
+                                        Width="110"/>
+
+                                    <DataGridTextColumn Header="Equipment"
+                                        Binding="{Binding TotalEquipmentNos}"
+                                        Width="110"/>
+
+                                    <DataGridTextColumn Header="Sheet"
+                                        Binding="{Binding SheetName}"
+                                        Width="*"/>
+
+                                </DataGrid.Columns>
+
+                            </DataGrid>
+
+                            <!-- Selected report details -->
+                            <TabControl Grid.Row="4">
+
+                                <TabItem Header="Progress">
+
+                                    <DataGrid x:Name="ProgressDataGrid"
+                              IsReadOnly="True"
+                              AutoGenerateColumns="True"/>
+
+                                </TabItem>
+
+                                <TabItem Header="Equipment">
+
+                                    <DataGrid x:Name="EquipmentDataGrid"
+                                        IsReadOnly="True"
+                                        AutoGenerateColumns="False">
+
+                                        <DataGrid.Columns>
+
+                                            <DataGridTextColumn Header="Equipment"
+                                            Binding="{Binding Equipment}"
+                                            Width="*"/>
+
+                                            <DataGridTextColumn Header="Capacity"
+                                            Binding="{Binding Capacity}"
+                                            Width="140"/>
+
+                                            <DataGridTextColumn Header="Nos"
+                                            Binding="{Binding Nos}"
+                                            Width="90"/>
+
+                                            <DataGridTextColumn Header="Fuel Usage"
+                                            Binding="{Binding FuelUsage}"
+                                            Width="130"/>
+
+                                            <DataGridTextColumn Header="Remarks"
+                                            Binding="{Binding Remarks}"
+                                            Width="180"/>
+
+                                        </DataGrid.Columns>
+
+                                    </DataGrid>
+
+                                </TabItem>
+
+                                <TabItem Header="Personnel">
+
+                                    <DataGrid x:Name="PersonnelDataGrid"
+                              IsReadOnly="True"
+                              AutoGenerateColumns="True"/>
+
+                                </TabItem>
+
+                                <TabItem Header="Activities">
+
+                                    <DataGrid x:Name="ActivitiesDataGrid"
+                              IsReadOnly="True"
+                              AutoGenerateColumns="True"/>
+
+                                </TabItem>
+
+                            </TabControl>
+
+                        </Grid>
+
+                    </Border>
+
+                </Grid>
+
+                <!-- Generate Reports -->
+                <Grid x:Name="GenerateReportsPage"
+                    Visibility="Collapsed"
+                    Margin="28,24,28,28">
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+                        <StackPanel>
+
+                            <!-- Report options -->
+                            <Border Style="{StaticResource CardStyle}"
+                                    Padding="22"
+                                    Margin="0,0,0,18">
+
+                                <Grid>
+
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="18"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Heading -->
+                                    <StackPanel Grid.Row="0">
+
+                                        <TextBlock Text="Report preview"
+                                                   FontSize="18"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#182033"/>
+
+                                        <TextBlock Text="Select a reporting period, generate the preview, then export it as a PDF."
+                                                   Margin="0,5,0,0"
+                                                   FontSize="12"
+                                                   Foreground="#758096"/>
+
+                                    </StackPanel>
+
+                                    <!-- Dates and actions -->
+                                    <Grid Grid.Row="2">
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="12"/>
+                                            <ColumnDefinition Width="150"/>
+                                            <ColumnDefinition Width="22"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="12"/>
+                                            <ColumnDefinition Width="150"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="12"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Grid.Column="0"
+                                                   Text="Start date"
+                                                   Foreground="#344054"
+                                                   FontSize="12"
+                                                   FontWeight="SemiBold"
+                                                   VerticalAlignment="Center"/>
+
+                                        <DatePicker x:Name="ReportStartDatePicker"
+                                                    Grid.Column="2"
+                                                    Height="38"
+                                                    VerticalContentAlignment="Center"/>
+
+                                        <TextBlock Grid.Column="4"
+                                                   Text="End date"
+                                                   Foreground="#344054"
+                                                   FontSize="12"
+                                                   FontWeight="SemiBold"
+                                                   VerticalAlignment="Center"/>
+
+                                        <DatePicker x:Name="ReportEndDatePicker"
+                                                    Grid.Column="6"
+                                                    Height="38"
+                                                    VerticalContentAlignment="Center"/>
+
+                                        <Button Grid.Column="8"
+                                                Click="GenerateReportButton_Click"
+                                                Style="{StaticResource PrimaryButtonStyle}"
+                                                Height="46"
+                                                MinWidth="190"
+                                                Padding="20,0">
+
+                                            <StackPanel Orientation="Horizontal"
+                                                        HorizontalAlignment="Center">
+
+                                                <TextBlock Text="&#xE768;"
+                                                           FontFamily="Segoe MDL2 Assets"
+                                                           FontSize="15"
+                                                           Margin="0,0,10,0"
+                                                           VerticalAlignment="Center"/>
+
+                                                <TextBlock Text="Generate Preview"
+                                                           FontWeight="SemiBold"
+                                                           VerticalAlignment="Center"/>
+
+                                            </StackPanel>
+
+                                        </Button>
+
+                                        <Button x:Name="ExportPdfButton"
+                                                Grid.Column="10"
+                                                Click="ExportPdfButton_Click"
+                                                Style="{StaticResource ExportPdfButtonStyle}"
+                                                IsEnabled="False">
+
+                                            <StackPanel Orientation="Horizontal"
+                                                        HorizontalAlignment="Center">
+
+                                                <TextBlock Text="&#xE74E;"
+                                                           FontFamily="Segoe MDL2 Assets"
+                                                           FontSize="15"
+                                                           Margin="0,0,9,0"
+                                                           VerticalAlignment="Center"/>
+
+                                                <TextBlock Text="Export PDF"
+                                                           FontWeight="SemiBold"
+                                                           VerticalAlignment="Center"/>
+
+                                            </StackPanel>
+
+                                        </Button>
+
+                                    </Grid>
+
+                                </Grid>
+
+                            </Border>
+
+                            <!-- Summary -->
+                            <Border Margin="0,18,0,0"
+                    Style="{StaticResource CardStyle}">
+
+                                <StackPanel>
+
+                                    <TextBlock Text="Period summary"
+                               Foreground="#182033"
+                               FontSize="18"
+                               FontWeight="SemiBold"/>
+
+                                    <TextBlock x:Name="PeriodSummaryTextBlock"
+                               Text="Choose a start date and end date, then generate a preview."
+                               Margin="0,14,0,0"
+                               Foreground="#344054"
+                               FontSize="14"
+                               LineHeight="24"
+                               TextWrapping="Wrap"/>
+
+                                </StackPanel>
+
+                            </Border>
+
+                            <!-- Overall project progress -->
+                            <Border Height="430"
+        Margin="0,18,0,0"
+        Padding="24"
+        Background="White"
+        CornerRadius="12"
+        ClipToBounds="True">
+
+                                <Grid ClipToBounds="True">
+
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="14"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Card heading -->
+                                    <StackPanel Grid.Row="0">
+
+                                        <TextBlock Text="Overall project progress"
+                       Foreground="#182033"
+                       FontSize="18"
+                       FontWeight="SemiBold"/>
+
+                                        <TextBlock x:Name="ProgressChartStatusTextBlock"
+                       Margin="0,5,0,0"
+                       Foreground="#758096"
+                       FontSize="12"
+                       TextWrapping="Wrap"/>
+
+                                    </StackPanel>
+
+                                    <!-- Charts -->
+                                    <Grid Grid.Row="2"
+              ClipToBounds="True">
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="350"/>
+                                            <ColumnDefinition Width="24"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Donut -->
+                                        <Grid Grid.Column="0"
+                  ClipToBounds="True">
+
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="8"/>
+                                                <RowDefinition Height="*"/>
+                                            </Grid.RowDefinitions>
+
+                                            <TextBlock Text="Current completion"
+                           HorizontalAlignment="Center"
+                           Foreground="#344054"
+                           FontSize="13"
+                           FontWeight="SemiBold"/>
+
+                                            <ScottPlot:WpfPlot
+                    x:Name="OverallProgressPiePlot"
+                    Grid.Row="2"
+                    MinWidth="320"
+                    MinHeight="300"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"/>
+
+                                        </Grid>
+
+                                        <!-- Trend -->
+                                        <Grid Grid.Column="2"
+                  ClipToBounds="True">
+
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="8"/>
+                                                <RowDefinition Height="*"/>
+                                            </Grid.RowDefinitions>
+
+                                            <TextBlock Text="Progress during selected period"
+                           HorizontalAlignment="Center"
+                           Foreground="#344054"
+                           FontSize="13"
+                           FontWeight="SemiBold"/>
+
+                                            <ScottPlot:WpfPlot
+                    x:Name="OverallProgressTrendPlot"
+                    Grid.Row="2"
+                    MinHeight="300"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"/>
+
+                                        </Grid>
+
+                                    </Grid>
+
+                                </Grid>
+
+                            </Border>
+
+                            <!-- Daily fuel charts -->
+                            <Border Margin="0,18,0,0"
+        Style="{StaticResource CardStyle}">
+
+                                <Grid>
+
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="18"/>
+                                        <RowDefinition Height="340"/>
+                                    </Grid.RowDefinitions>
+
+                                    <StackPanel>
+
+                                        <TextBlock Text="Daily fuel performance"
+                       Foreground="#182033"
+                       FontSize="18"
+                       FontWeight="SemiBold"/>
+
+                                        <TextBlock x:Name="FuelChartStatusTextBlock"
+                       Text="Generate a preview to display daily fuel data."
+                       Margin="0,5,0,0"
+                       Foreground="#758096"
+                       FontSize="12"
+                       TextWrapping="Wrap"/>
+
+                                    </StackPanel>
+
+                                    <Grid Grid.Row="2">
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="1*"/>
+                                            <ColumnDefinition Width="18"/>
+                                            <ColumnDefinition Width="1*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Usage by date and fuel type -->
+                                        <ScottPlot:WpfPlot
+                x:Name="DailyFuelUsagePlot"
+                Grid.Column="0"/>
+
+                                        <!-- Daily fuel cost -->
+                                        <ScottPlot:WpfPlot
+                x:Name="DailyFuelCostPlot"
+                Grid.Column="2"/>
+
+                                    </Grid>
+
+                                </Grid>
+
+                            </Border>
+
+                            <!-- Fuel usage -->
+                            <Border Margin="0,18,0,0"
+                    Style="{StaticResource CardStyle}">
+
+                                <Grid>
+
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="14"/>
+                                        <RowDefinition Height="300"/>
+                                    </Grid.RowDefinitions>
+
+                                    <StackPanel>
+
+                                        <TextBlock Text="Fuel usage and cost by equipment"
+                                   Foreground="#182033"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"/>
+
+                                        <TextBlock Text="Fuel cost is calculated using each equipment's fuel type and the accounting price valid on the report date."
+                                   Margin="0,5,0,0"
+                                   Foreground="#758096"
+                                   FontSize="12"/>
+
+                                    </StackPanel>
+
+                                    <DataGrid x:Name="FuelUsageDataGrid"
+                              Grid.Row="2"
+                              IsReadOnly="True"
+                              AutoGenerateColumns="False">
+
+                                        <DataGrid.Columns>
+
+                                            <DataGridTextColumn Header="Equipment"
+                        Binding="{Binding EquipmentName}"
+                        Width="*"/>
+
+                                            <DataGridTextColumn Header="Fuel Type"
+                        Binding="{Binding FuelType}"
+                        Width="110"/>
+
+                                            <DataGridTextColumn Header="Total Usage"
+                        Binding="{Binding TotalFuelUsage,
+                                          StringFormat=N2}"
+                        Width="130"/>
+
+                                            <DataGridTextColumn Header="Average Price / L"
+                        Binding="{Binding AveragePricePerLitre,
+                                          StringFormat=N4}"
+                        Width="150"/>
+
+                                            <DataGridTextColumn Header="Fuel Cost"
+                        Binding="{Binding TotalFuelCost,
+                                          StringFormat=N2}"
+                        Width="130"/>
+
+                                            <DataGridTextColumn Header="Missing Mapping"
+                        Binding="{Binding MissingMappingRecords}"
+                        Width="130"/>
+
+                                            <DataGridTextColumn Header="Missing Price"
+                        Binding="{Binding MissingPriceRecords}"
+                        Width="120"/>
+
+                                            <DataGridCheckBoxColumn Header="Fully Priced"
+                        Binding="{Binding IsFullyPriced,
+                                          Mode=OneWay}"
+                        IsReadOnly="True"
+                        Width="110"/>
+
+                                        </DataGrid.Columns>
+
+                                    </DataGrid>
+
+                                </Grid>
+
+                            </Border>
+
+                            <Border Margin="0,18,0,0"
+        Style="{StaticResource CardStyle}">
+
+                                <Grid>
+
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="14"/>
+                                        <RowDefinition Height="340"/>
+                                    </Grid.RowDefinitions>
+
+                                    <StackPanel>
+
+                                        <TextBlock Text="Progress valuation"
+                       Foreground="#182033"
+                       FontSize="18"
+                       FontWeight="SemiBold"/>
+
+                                        <TextBlock x:Name="FinancialSummaryTextBlock"
+                       Text="Revenue and budget values will appear here."
+                       Margin="0,5,0,0"
+                       Foreground="#758096"
+                       FontSize="12"
+                       TextWrapping="Wrap"/>
+
+                                    </StackPanel>
+
+                                    <DataGrid x:Name="FinancialProgressDataGrid"
+                  Grid.Row="2"
+                  IsReadOnly="True"
+                  AutoGenerateColumns="False">
+
+                                        <DataGrid.Columns>
+
+                                            <DataGridTextColumn Header="Work Code"
+                                    Binding="{Binding WorkCode}"
+                                    Width="100"/>
+
+                                            <DataGridTextColumn Header="Area"
+                                    Binding="{Binding Area}"
+                                    Width="140"/>
+
+                                            <DataGridTextColumn Header="Activity"
+                                    Binding="{Binding Activity}"
+                                    Width="220"/>
+
+                                            <DataGridTextColumn Header="Period Qty"
+                                    Binding="{Binding PeriodQuantity, StringFormat=N2}"
+                                    Width="110"/>
+
+                                            <DataGridTextColumn Header="Unit"
+                                    Binding="{Binding Unit}"
+                                    Width="70"/>
+
+                                            <DataGridTextColumn Header="Revenue Rate"
+                                    Binding="{Binding RevenueRate, StringFormat=N2}"
+                                    Width="110"/>
+
+                                            <DataGridTextColumn Header="Revenue"
+                                    Binding="{Binding PeriodRevenue, StringFormat=N2}"
+                                    Width="120"/>
+
+                                            <DataGridTextColumn Header="Budget Cost"
+                                    Binding="{Binding PeriodBudgetCost, StringFormat=N2}"
+                                    Width="120"/>
+
+                                            <DataGridTextColumn Header="Margin"
+                                    Binding="{Binding BudgetedMargin, StringFormat=N2}"
+                                    Width="120"/>
+
+                                            <DataGridCheckBoxColumn Header="Rate Assigned"
+                                        Binding="{Binding HasRate}"
+                                        Width="100"/>
+
+                                        </DataGrid.Columns>
+
+                                    </DataGrid>
+
+                                </Grid>
+
+                            </Border>
+
+                        </StackPanel>
+
+                    </ScrollViewer>
+
+                </Grid>
+
+                <!-- Rates and Budget -->
+                <!-- Rates and Budget -->
+                <Grid x:Name="RatesBudgetPage"
+      Visibility="Collapsed"
+      Margin="28,24,28,28">
+
+                    <TabControl>
+
+                        <!-- ====================================================== -->
+                        <!-- WORK RATES TAB                                         -->
+                        <!-- ====================================================== -->
+
+                        <TabItem Header="Work Rates">
+
+                            <Grid Margin="16">
+
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="18"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Work-rate controls -->
+                                <Border Grid.Row="0"
+                        Style="{StaticResource CardStyle}">
+
+                                    <Grid>
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel>
+
+                                            <TextBlock Text="Work item rates"
+                                       Foreground="#182033"
+                                       FontSize="18"
+                                       FontWeight="SemiBold"/>
+
+                                            <TextBlock Text="Assign fixed revenue and budget rates to each commercial work item."
+                                       Margin="0,6,0,0"
+                                       Foreground="#69758A"
+                                       FontSize="13"/>
+
+                                        </StackPanel>
+
+                                        <Button Content="Save All Rates"
+                                        Click="SaveAllRatesButton_Click"
+                                        Style="{StaticResource PrimaryButtonStyle}"
+                                        MinWidth="190"/>
+
+                                    </Grid>
+
+                                </Border>
+
+                                <!-- Work-rate table -->
+                                <Border Grid.Row="2"
+                        Style="{StaticResource CardStyle}">
+
+                                    <Grid>
+
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="12"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+
+                                        <Grid>
+
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <TextBlock x:Name="RateStatusTextBlock"
+                                       Text="Select a row and enter its rates."
+                                       Foreground="#758096"
+                                       FontSize="12"
+                                       VerticalAlignment="Center"/>
+
+                                            <Button Grid.Column="1"
+                                    Content="Refresh"
+                                    Click="RefreshRatesButton_Click"
+                                    Style="{StaticResource SecondaryButtonStyle}"/>
+
+                                        </Grid>
+
+                                        <DataGrid x:Name="WorkItemRatesDataGrid"
+                                  Grid.Row="2"
+                                  IsReadOnly="False"
+                                  AutoGenerateColumns="False"
+                                  SelectionMode="Single"
+                                  SelectionUnit="FullRow"
+                                  CanUserAddRows="False">
+
+                                            <DataGrid.Columns>
+
+                                                <DataGridTextColumn Header="Work Code"
+                        Binding="{Binding WorkCode,
+                                          Mode=TwoWay,
+                                          UpdateSourceTrigger=PropertyChanged}"
+                        Width="110"/>
+
+                                                <DataGridTextColumn Header="Area"
+                        Binding="{Binding Area}"
+                        IsReadOnly="True"
+                        Width="180"/>
+
+                                                <DataGridTextColumn Header="Activity"
+                        Binding="{Binding Activity}"
+                        IsReadOnly="True"
+                        Width="260"/>
+
+                                                <DataGridTextColumn Header="Planned Qty"
+                        Binding="{Binding PlannedQuantity,
+                                          StringFormat=N2}"
+                        IsReadOnly="True"
+                        Width="120"/>
+
+                                                <DataGridTextColumn Header="Unit"
+                        Binding="{Binding Unit,
+                                          Mode=TwoWay,
+                                          UpdateSourceTrigger=PropertyChanged}"
+                        Width="85"/>
+
+                                                <DataGridTextColumn Header="Revenue Rate"
+                        Binding="{Binding RevenueRate,
+                                          Mode=TwoWay,
+                                          UpdateSourceTrigger=PropertyChanged}"
+                        Width="125"/>
+
+                                                <DataGridTextColumn Header="Budget Rate"
+                        Binding="{Binding BudgetCostRate,
+                                          Mode=TwoWay,
+                                          UpdateSourceTrigger=PropertyChanged}"
+                        Width="125"/>
+
+                                                <DataGridTextColumn Header="Currency"
+                        Binding="{Binding Currency,
+                                          Mode=TwoWay,
+                                          UpdateSourceTrigger=PropertyChanged}"
+                        Width="90"/>
+
+                                                <DataGridCheckBoxColumn Header="Assigned"
+                            Binding="{Binding HasRate}"
+                            IsReadOnly="True"
+                            Width="90"/>
+
+                                            </DataGrid.Columns>
+
+                                        </DataGrid>
+
+                                    </Grid>
+
+                                </Border>
+
+                            </Grid>
+
+                        </TabItem>
+
+                        <!-- ====================================================== -->
+                        <!-- FUEL PRICES TAB                                        -->
+                        <!-- ====================================================== -->
+
+                        <TabItem Header="Fuel Prices">
+
+                            <Grid Margin="16">
+
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="18"/>
+                                    <RowDefinition Height="3*"/>
+                                    <RowDefinition Height="18"/>
+                                    <RowDefinition Height="2*"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Equipment fuel-type mapping -->
+                                <Border Grid.Row="4"
+        Style="{StaticResource CardStyle}">
+
+                                    <Grid>
+
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="14"/>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="14"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <!-- Header -->
+                                        <Grid Grid.Row="0">
+
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <StackPanel>
+
+                                                <TextBlock Text="Equipment fuel types"
+                           Foreground="#182033"
+                           FontSize="18"
+                           FontWeight="SemiBold"/>
+
+                                                <TextBlock x:Name="EquipmentFuelTypeStatusTextBlock"
+                           Text="Confirm the fuel type used by each equipment."
+                           Margin="0,5,0,0"
+                           Foreground="#758096"
+                           FontSize="12"/>
+
+                                            </StackPanel>
+
+                                            <Button Grid.Column="1"
+                    Content="Refresh"
+                    Click="RefreshEquipmentFuelTypesButton_Click"
+                    Style="{StaticResource SecondaryButtonStyle}"/>
+
+                                        </Grid>
+
+                                        <!-- Mapping table -->
+                                        <DataGrid x:Name="EquipmentFuelTypesDataGrid"
+                  Grid.Row="2"
+                  IsReadOnly="False"
+                  AutoGenerateColumns="False"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  CanUserAddRows="False">
+
+                                            <DataGrid.Columns>
+
+                                                <DataGridTextColumn Header="Equipment"
+                                    Binding="{Binding EquipmentName}"
+                                    IsReadOnly="True"
+                                    Width="*"/>
+
+                                                <DataGridTemplateColumn Header="Fuel Type"
+                                        Width="200">
+
+                                                    <DataGridTemplateColumn.CellTemplate>
+
+                                                        <DataTemplate>
+
+                                                            <TextBlock Text="{Binding FuelType}"
+                                       Margin="8,0"
+                                       VerticalAlignment="Center"/>
+
+                                                        </DataTemplate>
+
+                                                    </DataGridTemplateColumn.CellTemplate>
+
+                                                    <DataGridTemplateColumn.CellEditingTemplate>
+
+                                                        <DataTemplate>
+
+                                                            <ComboBox SelectedValue="{Binding FuelType,
+                                                              Mode=TwoWay,
+                                                              UpdateSourceTrigger=PropertyChanged}"
+                                      SelectedValuePath="Tag">
+
+                                                                <ComboBoxItem Content="Diesel"
+                                              Tag="DIESEL"/>
+
+                                                                <ComboBoxItem Content="Marine Gas Oil"
+                                              Tag="MGO"/>
+
+                                                                <ComboBoxItem Content="Petrol"
+                                              Tag="PETROL"/>
+
+                                                            </ComboBox>
+
+                                                        </DataTemplate>
+
+                                                    </DataGridTemplateColumn.CellEditingTemplate>
+
+                                                </DataGridTemplateColumn>
+
+                                            </DataGrid.Columns>
+
+                                        </DataGrid>
+
+                                        <Button Grid.Row="4"
+                Content="Save Selected Mapping"
+                Click="SaveSelectedEquipmentFuelTypeButton_Click"
+                HorizontalAlignment="Right"
+                Style="{StaticResource PrimaryButtonStyle}"
+                MinWidth="190"/>
+
+                                    </Grid>
+
+                                </Border>
+
+                                <!-- Fuel-price entry -->
+                                <Border Grid.Row="0"
+                        Style="{StaticResource CardStyle}">
+
+                                    <Grid>
+
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="18"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="18"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <StackPanel>
+
+                                            <TextBlock Text="Fuel price period"
+                                       Foreground="#182033"
+                                       FontSize="18"
+                                       FontWeight="SemiBold"/>
+
+                                            <TextBlock Text="Enter the accounting price and the period during which it applies."
+                                       Margin="0,6,0,0"
+                                       Foreground="#69758A"
+                                       FontSize="13"/>
+
+                                        </StackPanel>
+
+                                        <!-- Main fields -->
+                                        <Grid Grid.Row="2">
+
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="14"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="14"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="14"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <StackPanel Grid.Column="0">
+
+                                                <TextBlock Text="Fuel type"
+                                           Foreground="#344054"
+                                           FontSize="12"
+                                           FontWeight="SemiBold"/>
+
+                                                <ComboBox x:Name="FuelTypeComboBox"
+                                          Height="38"
+                                          Margin="0,7,0,0"
+                                          SelectedIndex="0">
+
+                                                    <ComboBoxItem Content="Diesel"
+                                                  Tag="DIESEL"/>
+
+                                                    <ComboBoxItem Content="Marine Gas Oil"
+                                                  Tag="MGO"/>
+
+                                                    <ComboBoxItem Content="Petrol"
+                                                  Tag="PETROL"/>
+
+                                                </ComboBox>
+
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Column="2">
+
+                                                <TextBlock Text="Price per litre"
+                                           Foreground="#344054"
+                                           FontSize="12"
+                                           FontWeight="SemiBold"/>
+
+                                                <TextBox x:Name="FuelPriceTextBox"
+                                         Height="38"
+                                         Margin="0,7,0,0"
+                                         Padding="10,7"
+                                         VerticalContentAlignment="Center"/>
+
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Column="4">
+
+                                                <TextBlock Text="Valid from"
+                                           Foreground="#344054"
+                                           FontSize="12"
+                                           FontWeight="SemiBold"/>
+
+                                                <DatePicker x:Name="FuelValidFromDatePicker"
+                                            Height="38"
+                                            Margin="0,7,0,0"/>
+
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Column="6">
+
+                                                <TextBlock Text="Valid to"
+                                           Foreground="#344054"
+                                           FontSize="12"
+                                           FontWeight="SemiBold"/>
+
+                                                <DatePicker x:Name="FuelValidToDatePicker"
+                                            Height="38"
+                                            Margin="0,7,0,0"/>
+
+                                            </StackPanel>
+
+                                        </Grid>
+
+                                        <!-- Remarks and buttons -->
+                                        <Grid Grid.Row="4">
+
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="12"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="12"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <TextBox x:Name="FuelRemarksTextBox"
+                                     Grid.Column="0"
+                                     Height="38"
+                                     Padding="10,7"
+                                     VerticalContentAlignment="Center"
+                                     ToolTip="Supplier reference or accounting remarks"/>
+
+                                            <Button Grid.Column="2"
+                                    Content="Clear"
+                                    Click="ClearFuelPriceButton_Click"
+                                    Style="{StaticResource SecondaryButtonStyle}"/>
+
+                                            <Button Grid.Column="4"
+                                    Content="Save Fuel Price"
+                                    Click="SaveFuelPriceButton_Click"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    MinWidth="160"/>
+
+                                        </Grid>
+
+                                    </Grid>
+
+                                </Border>
+
+                                <!-- Recorded fuel prices -->
+                                <Border Grid.Row="2"
+                        Style="{StaticResource CardStyle}">
+
+                                    <Grid>
+
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="14"/>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="14"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <Grid>
+
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <StackPanel>
+
+                                                <TextBlock Text="Recorded price periods"
+                                           Foreground="#182033"
+                                           FontSize="18"
+                                           FontWeight="SemiBold"/>
+
+                                                <TextBlock x:Name="FuelPriceStatusTextBlock"
+                                           Text="No fuel price period selected."
+                                           Margin="0,5,0,0"
+                                           Foreground="#758096"
+                                           FontSize="12"/>
+
+                                            </StackPanel>
+
+                                            <Button Grid.Column="1"
+                                    Content="Refresh"
+                                    Click="RefreshFuelPricesButton_Click"
+                                    Style="{StaticResource SecondaryButtonStyle}"/>
+
+                                        </Grid>
+
+                                        <DataGrid x:Name="FuelPricePeriodsDataGrid"
+                                  Grid.Row="2"
+                                  IsReadOnly="True"
+                                  AutoGenerateColumns="False"
+                                  SelectionMode="Single"
+                                  SelectionChanged="FuelPricePeriodsDataGrid_SelectionChanged"
+                                  CanUserAddRows="False">
+
+                                            <DataGrid.Columns>
+
+                                                <DataGridTextColumn Header="Fuel Type"
+                                                    Binding="{Binding FuelType}"
+                                                    Width="140"/>
+
+                                                <DataGridTextColumn Header="Price / L"
+                                                    Binding="{Binding PricePerLitre,
+                                                                      StringFormat=N4}"
+                                                    Width="120"/>
+
+                                                <DataGridTextColumn Header="Currency"
+                                                    Binding="{Binding Currency}"
+                                                    Width="90"/>
+
+                                                <DataGridTextColumn Header="Valid From"
+                                                    Binding="{Binding ValidFrom,
+                                                                      StringFormat=yyyy-MM-dd}"
+                                                    Width="130"/>
+
+                                                <DataGridTextColumn Header="Valid To"
+                                                    Binding="{Binding ValidTo,
+                                                                      StringFormat=yyyy-MM-dd}"
+                                                    Width="130"/>
+
+                                                <DataGridTextColumn Header="Remarks"
+                                                    Binding="{Binding Remarks}"
+                                                    Width="*"/>
+
+                                            </DataGrid.Columns>
+
+                                        </DataGrid>
+
+                                        <Button Grid.Row="4"
+                                Content="Delete Selected Period"
+                                Click="DeleteFuelPriceButton_Click"
+                                HorizontalAlignment="Right"
+                                Style="{StaticResource SecondaryButtonStyle}"/>
+
+                                    </Grid>
+
+                                </Border>
+
+                            </Grid>
+
+                        </TabItem>
+
+                    </TabControl>
+
+                </Grid>
+
+                <Grid x:Name="AskProjectDataPage"
+      Visibility="Collapsed"
+      Margin="28,24,28,28">
+
+                    <Border Style="{StaticResource CardStyle}"
+            Padding="0"
+            ClipToBounds="True">
+
+                        <Grid>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- ================================================= -->
+                            <!-- CHAT HEADER                                       -->
+                            <!-- ================================================= -->
+
+                            <Border Grid.Row="0"
+                    Padding="22,18"
+                    Background="White"
+                    BorderBrush="#E4EAF2"
+                    BorderThickness="0,0,0,1">
+
+                                <Grid>
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="12"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel>
+
+                                        <StackPanel Orientation="Horizontal">
+
+                                            <Border Width="38"
+                                    Height="38"
+                                    Margin="0,0,12,0"
+                                    Background="#E8F0FF"
+                                    CornerRadius="19">
+
+                                                <TextBlock Text="AI"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           Foreground="#2563EB"
+                                           FontSize="12"
+                                           FontWeight="Bold"/>
+
+                                            </Border>
+
+                                            <StackPanel VerticalAlignment="Center">
+
+                                                <TextBlock Text="Project Assistant"
+                                           Foreground="#182033"
+                                           FontSize="18"
+                                           FontWeight="SemiBold"/>
+
+                                                <TextBlock Text="Local qwen3:8b through Ollama"
+                                           Margin="0,3,0,0"
+                                           Foreground="#758096"
+                                           FontSize="12"/>
+
+                                            </StackPanel>
+
+                                        </StackPanel>
+
+                                    </StackPanel>
+
+                                    <!-- Connection status -->
+                                    <Border Grid.Column="1"
+                            VerticalAlignment="Center"
+                            Background="#E9F9EF"
+                            BorderBrush="#B9E8C8"
+                            BorderThickness="1"
+                            CornerRadius="14"
+                            Padding="11,5">
+
+                                        <StackPanel Orientation="Horizontal">
+
+                                            <Ellipse Width="7"
+                                     Height="7"
+                                     Margin="0,0,7,0"
+                                     Fill="#22A35A"/>
+
+                                            <TextBlock x:Name="AiConnectionStatusTextBlock"
+                                       Text="Ready"
+                                       Foreground="#187A43"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"/>
+
+                                        </StackPanel>
+
+                                    </Border>
+
+                                    <Button x:Name="ClearAiChatButton"
+                            Grid.Column="3"
+                            Content="Clear chat"
+                            Click="ClearAiChatButton_Click"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            MinWidth="100"
+                            VerticalAlignment="Center"/>
+
+                                </Grid>
+
+                            </Border>
+
+                            <!-- ================================================= -->
+                            <!-- MESSAGE HISTORY                                   -->
+                            <!-- ================================================= -->
+
+                            <ListBox x:Name="AiConversationListBox"
+                     Grid.Row="1"
+                     ItemsSource="{Binding AiMessages,
+                         RelativeSource={RelativeSource AncestorType=Window}}"
+                     Padding="22,14"
+                     BorderThickness="0"
+                     Background="#F7F9FC"
+                     HorizontalContentAlignment="Stretch"
+                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                     ScrollViewer.CanContentScroll="False"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+
+                                <ListBox.ItemContainerStyle>
+
+                                    <Style TargetType="ListBoxItem">
+
+                                        <Setter Property="HorizontalContentAlignment"
+                                Value="Stretch"/>
+
+                                        <Setter Property="Padding"
+                                Value="0"/>
+
+                                        <Setter Property="Margin"
+                                Value="0"/>
+
+                                        <Setter Property="BorderThickness"
+                                Value="0"/>
+
+                                        <Setter Property="Background"
+                                Value="Transparent"/>
+
+                                        <Setter Property="Focusable"
+                                Value="False"/>
+
+                                        <Setter Property="Template">
+
+                                            <Setter.Value>
+
+                                                <ControlTemplate TargetType="ListBoxItem">
+
+                                                    <ContentPresenter/>
+
+                                                </ControlTemplate>
+
+                                            </Setter.Value>
+
+                                        </Setter>
+
+                                    </Style>
+
+                                </ListBox.ItemContainerStyle>
+
+                                <ListBox.ItemTemplate>
+
+                                    <DataTemplate>
+
+                                        <Grid Margin="0,6">
+
+                                            <Border x:Name="MessageBubble"
+                                    HorizontalAlignment="Left"
+                                    MaxWidth="680"
+                                    Padding="14,11"
+                                    Background="White"
+                                    BorderBrush="#E1E6EE"
+                                    BorderThickness="1"
+                                    CornerRadius="14,14,14,4">
+
+                                                <StackPanel>
+
+                                                    <TextBlock x:Name="SenderTextBlock"
+                                               Text="{Binding Sender}"
+                                               Margin="0,0,0,6"
+                                               Foreground="#667085"
+                                               FontSize="11"
+                                               FontWeight="SemiBold"/>
+
+                                                    <TextBlock x:Name="MessageTextBlock"
+                                               Text="{Binding Text}"
+                                               Foreground="#182033"
+                                               FontSize="14"
+                                               LineHeight="21"
+                                               TextWrapping="Wrap"/>
+
+                                                    <TextBlock x:Name="MessageTimeTextBlock"
+                                               Text="{Binding Timestamp,
+                                                   StringFormat={}{0:HH:mm}}"
+                                               Margin="0,7,0,0"
+                                               HorizontalAlignment="Right"
+                                               Foreground="#98A2B3"
+                                               FontSize="10"/>
+
+                                                </StackPanel>
+
+                                            </Border>
+
+                                        </Grid>
+
+                                        <DataTemplate.Triggers>
+
+                                            <!-- User message -->
+                                            <DataTrigger Binding="{Binding IsUser}"
+                                         Value="True">
+
+                                                <Setter TargetName="MessageBubble"
+                                        Property="HorizontalAlignment"
+                                        Value="Right"/>
+
+                                                <Setter TargetName="MessageBubble"
+                                        Property="Background"
+                                        Value="#2563EB"/>
+
+                                                <Setter TargetName="MessageBubble"
+                                        Property="BorderBrush"
+                                        Value="#2563EB"/>
+
+                                                <Setter TargetName="MessageBubble"
+                                        Property="CornerRadius"
+                                        Value="14,14,4,14"/>
+
+                                                <Setter TargetName="SenderTextBlock"
+                                        Property="Foreground"
+                                        Value="#DBEAFE"/>
+
+                                                <Setter TargetName="MessageTextBlock"
+                                        Property="Foreground"
+                                        Value="White"/>
+
+                                                <Setter TargetName="MessageTimeTextBlock"
+                                        Property="Foreground"
+                                        Value="#BFDBFE"/>
+
+                                            </DataTrigger>
+
+                                        </DataTemplate.Triggers>
+
+                                    </DataTemplate>
+
+                                </ListBox.ItemTemplate>
+
+                            </ListBox>
+
+                            <!-- ================================================= -->
+                            <!-- MESSAGE INPUT                                     -->
+                            <!-- ================================================= -->
+
+                            <Border Grid.Row="2"
+                    Padding="18,14"
+                    Background="White"
+                    BorderBrush="#E4EAF2"
+                    BorderThickness="0,1,0,0">
+
+                                <Grid>
+
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="7"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <Grid>
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="12"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Border Grid.Column="0"
+                                Background="#F8FAFC"
+                                BorderBrush="#D7DEE8"
+                                BorderThickness="1"
+                                CornerRadius="9">
+
+                                            <TextBox x:Name="AiQuestionTextBox"
+                                     MinHeight="46"
+                                     MaxHeight="120"
+                                     Padding="13,11"
+                                     AcceptsReturn="True"
+                                     TextWrapping="Wrap"
+                                     VerticalScrollBarVisibility="Auto"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     FontSize="14"
+                                     PreviewKeyDown="AiQuestionTextBox_PreviewKeyDown"
+                                     ToolTip="Press Enter to send. Shift+Enter adds a new line."/>
+
+                                        </Border>
+
+                                        <Button x:Name="CancelAiButton"
+                                Grid.Column="2"
+                                Content="Cancel"
+                                Click="CancelAiButton_Click"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                MinWidth="90"
+                                Height="44"
+                                IsEnabled="False"/>
+
+                                        <Button x:Name="AskAiButton"
+                                Grid.Column="4"
+                                Click="AskAiButton_Click"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                MinWidth="110"
+                                Height="44">
+
+                                            <StackPanel Orientation="Horizontal">
+
+                                                <TextBlock Text="&#xE724;"
+                                           FontFamily="Segoe MDL2 Assets"
+                                           Margin="0,0,8,0"
+                                           VerticalAlignment="Center"/>
+
+                                                <TextBlock Text="Send"
+                                           VerticalAlignment="Center"/>
+
+                                            </StackPanel>
+
+                                        </Button>
+
+                                    </Grid>
+
+                                    <Grid Grid.Row="2">
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock x:Name="AiRequestStatusTextBlock"
+                                   Text="Ready"
+                                   Foreground="#758096"
+                                   FontSize="11"/>
+
+                                        <TextBlock Grid.Column="1"
+                                   Text="Enter to send · Shift+Enter for a new line"
+                                   Foreground="#98A2B3"
+                                   FontSize="11"/>
+
+                                    </Grid>
+
+                                </Grid>
+
+                            </Border>
+
+                        </Grid>
+
+                    </Border>
+
+                </Grid>
+
+                <Grid x:Name="SettingsPage"
+                      Visibility="Collapsed"
+                      Margin="28,24,28,28">
+                    <Border Style="{StaticResource CardStyle}"
+                            MaxWidth="760"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top">
+                        <StackPanel>
+                            <TextBlock Text="Application settings" Foreground="#182033" FontSize="18" FontWeight="SemiBold"/>
+                            <TextBlock Text="Database" Margin="0,24,0,6" Foreground="#344054" FontSize="12" FontWeight="SemiBold"/>
+                            <TextBox Text="Data\project_manager.db" Height="38" Padding="10,7" IsReadOnly="True"/>
+                            <TextBlock Text="Current project" Margin="0,18,0,6" Foreground="#344054" FontSize="12" FontWeight="SemiBold"/>
+                            <TextBox Text="Shore Protection" Height="38" Padding="10,7" IsReadOnly="True"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
