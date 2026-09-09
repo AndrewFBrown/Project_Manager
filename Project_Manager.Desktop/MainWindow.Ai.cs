@@ -656,6 +656,7 @@ namespace Project_Manager.Desktop
                 AiMessages[0]);
 
             _projectConversationContext.Clear();
+            _projectAgentService.ClearConversationHistory();
         }
 
         private void AiQuestionTextBox_PreviewKeyDown(

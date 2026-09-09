@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Project_Manager.Desktop.Models;
+using System.Threading;
 
 namespace Project_Manager.Desktop.Services
 {
@@ -18,12 +19,18 @@ namespace Project_Manager.Desktop.Services
     {
         private readonly ProjectDataToolService
             _projectDataToolService;
+        private readonly WebSearchService _webSearchService;
 
         public ProjectToolCatalog(
-            ProjectDataToolService projectDataToolService)
+            ProjectDataToolService projectDataToolService,
+            WebSearchService? webSearchService = null)
         {
             _projectDataToolService =
                 projectDataToolService;
+
+            _webSearchService =
+                webSearchService ??
+                new WebSearchService();
         }
 
         /// <summary>
@@ -98,6 +105,65 @@ namespace Project_Manager.Desktop.Services
                     startDate,
                     endDate,
                     fuelType);
+        }
+
+        /// <summary>
+        /// Returns the current date and time in Singapore.
+        /// </summary>
+        public CurrentDateTimeInfo GetCurrentDateTime()
+        {
+            TimeZoneInfo singaporeTimeZone =
+                TimeZoneInfo.FindSystemTimeZoneById(
+                    "Singapore Standard Time");
+
+            DateTimeOffset now =
+                TimeZoneInfo.ConvertTime(
+                    DateTimeOffset.UtcNow,
+                    singaporeTimeZone);
+
+            TimeSpan offset =
+                singaporeTimeZone.GetUtcOffset(
+                    now.DateTime);
+
+            return new CurrentDateTimeInfo
+            {
+                LocalDate =
+                    now.ToString("yyyy-MM-dd"),
+
+                LocalTime =
+                    now.ToString("HH:mm:ss"),
+
+                DateTimeIso =
+                    now.ToString(
+                        "yyyy-MM-ddTHH:mm:sszzz"),
+
+                TimeZone =
+                    singaporeTimeZone.DisplayName,
+
+                UtcOffset =
+                    $"{offset.Hours:+00;-00;+00}:" +
+                    $"{Math.Abs(offset.Minutes):00}",
+
+                DayOfWeek =
+                    now.DayOfWeek.ToString()
+            };
+        }
+
+        /// <summary>
+        /// Searches the public Internet for external or
+        /// current information.
+        /// </summary>
+        public Task<WebSearchResult> SearchWebAsync(
+            string query,
+            string topic = "general",
+            int maxResults = 5,
+            CancellationToken cancellationToken = default)
+        {
+            return _webSearchService.SearchAsync(
+                query,
+                topic,
+                maxResults,
+                cancellationToken);
         }
     }
 }

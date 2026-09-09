@@ -70,6 +70,95 @@ namespace Project_Manager.Desktop.Services
                     "compare",
                     "compared");
 
+            bool explicitlyRequestsWebSearch =
+                ContainsAny(
+                    question,
+                    "search online",
+                    "search the web",
+                    "search internet",
+                    "look online",
+                    "look it up",
+                    "verify online",
+                    "find online",
+                    "find sources");
+
+            bool explicitlyRequestsWebSearch =
+    ContainsAny(
+        question,
+        "search online",
+        "search the web",
+        "search internet",
+        "look online",
+        "look it up",
+        "verify online",
+        "find online",
+        "find sources");
+
+            bool containsCurrentLanguage =
+                ContainsAny(
+                    question,
+                    "latest",
+                    "current",
+                    "currently",
+                    "today",
+                    "recent",
+                    "recently",
+                    "news",
+                    "this week",
+                    "this month");
+
+            bool asksAboutExternalInformation =
+                ContainsAny(
+                    question,
+                    "news",
+                    "weather",
+                    "market",
+                    "price",
+                    "regulation",
+                    "regulations",
+                    "law",
+                    "laws",
+                    "policy",
+                    "policies",
+                    "government",
+                    "mom",
+                    "bca",
+                    "industry",
+                    "economy",
+                    "company news");
+
+            bool asksAboutInternalProjectData =
+                ContainsAny(
+                    question,
+                    "report",
+                    "reports",
+                    "progress",
+                    "fuel",
+                    "personnel",
+                    "equipment",
+                    "project status",
+                    "daily report",
+                    "imported report");
+
+            bool requiresWebSearch =
+                explicitlyRequestsWebSearch ||
+                (
+                    containsCurrentLanguage &&
+                    asksAboutExternalInformation
+                );
+
+            bool dependsOnCurrentDateTime =
+                ContainsAny(
+                    question,
+                    "today",
+                    "now",
+                    "yesterday",
+                    "this week",
+                    "last week",
+                    "this month",
+                    "last month",
+                    "how long ago");
+
             /*
              * PROGRESS
              *
@@ -159,6 +248,44 @@ namespace Project_Manager.Desktop.Services
                     RecommendedTools =
                         recommendedTools
                 };
+            }
+
+            /*
+ * CURRENT DATE / TIME
+ */
+            if (dependsOnCurrentDateTime)
+            {
+                if (!evidence.HasSuccessfulTool(
+                        "get_current_datetime"))
+                {
+                    missingInformation.Add(
+                        "Current date or time context");
+
+                    AddToolOnce(
+                        recommendedTools,
+                        "get_current_datetime");
+                }
+            }
+
+            /*
+             * WEB SEARCH
+             *
+             * Current/external information should not be answered
+             * from the model's training knowledge alone.
+             */
+            if (explicitlyRequestsWebSearch ||
+                asksForCurrentExternalInformation)
+            {
+                if (!evidence.HasSuccessfulTool(
+                        "search_web"))
+                {
+                    missingInformation.Add(
+                        "Current external information from the Internet");
+
+                    AddToolOnce(
+                        recommendedTools,
+                        "search_web");
+                }
             }
 
             if (missingInformation.Count > 0)
